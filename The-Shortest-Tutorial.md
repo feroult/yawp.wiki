@@ -28,7 +28,7 @@ curl -H "Content-type: application/json" -X POST -d "{ name: 'daniel' }"  http:/
 curl -H "Content-type: application/json" -X GET http://localhost:8080/api/people ; echo
 ```
 
-### 2 - Rest Actions
+### 2 - Simple Endpoint
 
 If you check inside te src/main folder of the generated app, you'll find a package yawptut.models and inside a java file called Person.java. This is the basic structure of an YAWP! Endpoint:
 
@@ -71,7 +71,7 @@ curl -H "Content-type: application/json" -X PUT -d "{ id: '/people/1', name: 'ch
 curl -H "Content-type: application/json" -X DELETE http://localhost:8080/api/people/1 ; echo
 ```
 
-### 3 - Javascript Client
+### 3 - The Javascript Client
 
 YAWP! also provides a Javascript client, all http actions are supported. To test it, create a html with this simple structure:
 
@@ -105,7 +105,7 @@ person: daniel
 
 The the javascript client covers all features of the YAWP! http API.
 
-### 3 - Adding custom actions
+### 3 - Adding Custom Actions
 
 Inside your editor go to the package yawptut and create a package called **actions**. Than add a class called PersonAction, like this:
 
@@ -137,7 +137,7 @@ yawp('/people/1').fetch(function(person) {
 });
 ```
 
-### 4 - Creating relationships between Endpoints
+### 4 - Creating Relationships
 
 To create simple relationship, go to your **yawptut.models** package and create a **Job** class:
 
