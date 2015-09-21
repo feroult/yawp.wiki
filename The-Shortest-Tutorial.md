@@ -36,27 +36,27 @@ If you check inside te src/main folder of the generated app, you'll find a packa
 @Endpoint(path = "/people")
 public class Person {
 
-	@Id
-	private IdRef<Person> id;
+    @Id
+    private IdRef<Person> id;
 
-	@Index
-	private String name;
+    @Index
+    private String name;
 
-	public IdRef<Person> getId() {
-		return id;
-	}
+    public IdRef<Person> getId() {
+        return id;
+    }
 
-	public void setId(IdRef<Person> id) {
-		this.id = id;
-	}
+    public void setId(IdRef<Person> id) {
+        this.id = id;
+    }
 
-	public String getName() {
-		return name;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
 }
 ```
@@ -70,6 +70,40 @@ curl -H "Content-type: application/json" -X GET http://localhost:8080/api/people
 curl -H "Content-type: application/json" -X PUT -d "{ id: '/people/1', name: 'chnaged daniel' }"  http://localhost:8080/api/people/1 ; echo
 curl -H "Content-type: application/json" -X DELETE http://localhost:8080/api/people/1 ; echo
 ```
+
+### 3 - Javascript Client
+
+YAWP! also provides a Javascript client, all http actions are supported. To test it, create a html with this simple structure:
+
+```html
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>YAWP! js client</title>
+
+        <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+        <script src="https://rawgit.com/feroult/yawp/master/yawp-core/src/main/js/yawp.js"></script>
+    </head>
+    <body>
+    </body>
+</html>
+```
+
+Then open your javascript console and type:
+
+```javascript
+yawp('/people').create({ id: '/people/1', name: 'daniel' }).done(function() {
+    yawp('/people/1').fetch(function(person) { console.log('person:', person.name); });
+});
+```
+
+The output should be:
+
+```javascript
+person: daniel
+```
+
+The the javascript client covers all features of the YAWP! http API.
 
 ### 3 - Adding custom actions
 
@@ -89,15 +123,18 @@ public class PersonAction extends Action<Person> {
 
 And then call the action:
 
-```bash
-curl -H "Content-type: application/json" -X POST -d "{ id: '/people/1', name: 'daniel' }"  http://localhost:8080/api/people ; echo
-curl -H "Content-type: application/json" -X PUT http://localhost:8080/api/people/1/upper ; echo
+```javascript
+yawp('/people/1').put('upper').done(function(response) {
+    console.log('response:', response);
+});
 ```
 
-Check the result:
+Check the result (name in uppercase):
 
 ```bash
-curl -H "Content-type: application/json" -X GET http://localhost:8080/api/people/1 ; echo
+yawp('/people/1').fetch(function(person) {
+    console.log('name:', person.name);
+});
 ```
 
 ### 4 - Creating relationships between Endpoints
@@ -108,29 +145,56 @@ To create simple relationship, go to your **yawptut.models** package and create 
 @Endpoint(path = "/jobs")
 public class Job {
 
-	@Id
-	private IdRef<Job> id;
+    @Id
+    private IdRef<Job> id;
 
-	@Index
-	private String name;
+    @Index
+    private String name;
 
-	public IdRef<Job> getId() {
-		return id;
-	}
+    public IdRef<Job> getId() {
+        return id;
+    }
 
-	public void setId(IdRef<Job> id) {
-		this.id = id;
-	}
+    public void setId(IdRef<Job> id) {
+        this.id = id;
+    }
 
-	public String getName() {
-		return name;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 }
-``
+```
+
+Go to your **Person** model and add a relationship property:
+
+```
+(...)
+private IdRef<Job> jobId;
+
+public IdRef<Job> getJobId() {
+    return jobId;
+}
+
+public void setJobId(IdRef<Job> jobId) {
+    this.jobId = jobId;
+}
+(...)
+```
+
+Now you should be able to work with relationships like this:
+
+```bash
+
+yawp('/jobs').create({ name: 'programmer' }).done(function(job) {
+    yawp('/people/1').patch( { jobId: job.id } ).done(function(person) {
+        console.log('patched person:', person);
+    });
+});
+```
 
 ### 5 - Protecting you API
 
@@ -157,36 +221,6 @@ The result should be:
 
 ```javascript
 {"status":"error","message":"The resquest was not allowed by the endpoint shield yawptut.shields.PersonShield"}
-```
-
-### 6 - Javascript Client
-
-YAWP! also provides a Javascript client. Create a html with this simple structure:
-
-```html
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>YAWP! js client</title>
-
-        <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-        <script src="https://rawgit.com/feroult/yawp/master/yawp-core/src/main/js/yawp.js"></script>
-    </head>
-    <body>
-    </body>
-</html>
-```
-
-Then open your javascript console and type:
-
-```javascript
-yawp('/people/1').fetch(function(person) { console.log('person:', person.name); });
-```
-
-The output should be:
-
-```javascript
-person: DANIEL
 ```
 
 ### 7 - Testing
