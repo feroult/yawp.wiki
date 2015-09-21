@@ -30,7 +30,7 @@ curl -H "Content-type: application/json" -X GET http://localhost:8080/api/people
 
 ### 2 - Simple Endpoint
 
-If you check inside te src/main folder of the generated app, you'll find a package yawptut.models and inside a java file called Person.java. This is the basic structure of an YAWP! Endpoint:
+If you check inside te src/main folder of the generated app, you'll find a package **yawptut.models** and inside a java file called Person.java. This is the basic structure of an YAWP! Endpoint:
 
 ```java
 @Endpoint(path = "/people")
@@ -73,7 +73,7 @@ curl -H "Content-type: application/json" -X DELETE http://localhost:8080/api/peo
 
 ### 3 - The Javascript Client
 
-YAWP! also provides a Javascript client, all http actions are supported. To test it, create a html with this simple structure:
+YAWP! also provides a Javascript client, all http actions are supported. To test it, inside the folder **src/main/webapp** create a html file called **yawp-client.html** with this content:
 
 ```html
 <html>
