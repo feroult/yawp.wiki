@@ -34,7 +34,31 @@ If you check inside te src/main folder of the generated app, you'll find a packa
 
 ```java
 @Endpoint(path = "/people")
-public class Person
+public class Person {
+
+	@Id
+	private IdRef<Person> id;
+
+	@Index
+	private String name;
+
+	public IdRef<Person> getId() {
+		return id;
+	}
+
+	public void setId(IdRef<Person> id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+}
 ```
 
 With this you have all the basic rest operations:
@@ -76,7 +100,39 @@ Check the result:
 curl -H "Content-type: application/json" -X GET http://localhost:8080/api/people/1 ; echo
 ```
 
-### 4 - Protecting you API
+### 4 - Creating relationships between Endpoints
+
+To create simple relationship, go to your **yawptut.models** package and create a **Job** class:
+
+```java
+@Endpoint(path = "/jobs")
+public class Job {
+
+	@Id
+	private IdRef<Job> id;
+
+	@Index
+	private String name;
+
+	public IdRef<Job> getId() {
+		return id;
+	}
+
+	public void setId(IdRef<Job> id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+}
+``
+
+### 5 - Protecting you API
 
 To protect your API create a Shield. Go to the yawptut package again and create a subpackage called **shields**. Then add a java class called PersonShield.java:
 
@@ -103,7 +159,7 @@ The result should be:
 {"status":"error","message":"The resquest was not allowed by the endpoint shield yawptut.shields.PersonShield"}
 ```
 
-### 5 - Javascript Client
+### 6 - Javascript Client
 
 YAWP! also provides a Javascript client. Create a html with this simple structure:
 
@@ -133,7 +189,7 @@ The output should be:
 person: DANIEL
 ```
 
-### 6 - Testing
+### 7 - Testing
 
 Your project also comes with a preconfigured qunit test suite. To run it, first open your Endpoint to all actions. Change the class **yawptut.PersonShield** to this:
 
@@ -150,6 +206,7 @@ public class PersonShield extends Shield<Person> {
 
 Go to a web browser and point to this address: [http://localhost:8080/test/all.html](http://localhost:8080/test/all.html)
 
-### 7 - Other APIs
+
+### 8 - Other APIs
 
 Yawp also come with another 2 APIs, that you should be using further as your API grows, they are: Hooks and Transformer APIs. At the project home (http://github.com/feroult/yawp) you can get more information on how to use them.
