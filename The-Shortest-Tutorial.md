@@ -171,7 +171,7 @@ public class Job {
 
 Go to your **Person** model and add a relationship property:
 
-```
+```java
 (...)
 private IdRef<Job> jobId;
 
@@ -222,6 +222,8 @@ The result should be:
 ```javascript
 {"status":"error","message":"The resquest was not allowed by the endpoint shield yawptut.shields.PersonShield"}
 ```
+
+This message won't be visible in the production environment.
 
 ### 7 - Testing
 
