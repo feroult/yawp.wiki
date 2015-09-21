@@ -105,7 +105,7 @@ person: daniel
 
 The the javascript client covers all features of the YAWP! http API.
 
-### 3 - Adding Custom Actions
+### 4 - Adding Custom Actions
 
 Inside your editor go to the package yawptut and create a package called **actions**. Than add a class called PersonAction, like this:
 
@@ -137,7 +137,7 @@ yawp('/people/1').fetch(function(person) {
 });
 ```
 
-### 4 - Creating Relationships
+### 5 - Creating Relationships
 
 To create simple relationship, go to your **yawptut.models** package and create a **Job** class:
 
@@ -196,7 +196,7 @@ yawp('/jobs').create({ name: 'programmer' }).done(function(job) {
 });
 ```
 
-### 5 - Protecting you API
+### 6 - Protecting you API
 
 To protect your API create a Shield. Go to the yawptut package again and create a subpackage called **shields**. Then add a java class called PersonShield.java:
 
