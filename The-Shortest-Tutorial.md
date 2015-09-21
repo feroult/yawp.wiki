@@ -243,4 +243,4 @@ Go to a web browser and point to this address: [http://localhost:8080/test/all.h
 
 ### 8 - Other APIs
 
-Yawp also come with another 2 APIs, that you should be using further as your API grows, they are: Hooks and Transformer APIs. At the project home (http://github.com/feroult/yawp) you can get more information on how to use them.
+Yawp also come with another 2 APIs, that you should be using further as your API grows, they are: Query, Hooks and Transformer APIs. At the [project home](http://yawp.io) you can get more information on how to use them.
