@@ -238,7 +238,7 @@ public class PersonShield extends Shield<Person> {
 }
 ```
 
-Go to a web browser and point to this address: [http://localhost:8080/test/all.html](http://localhost:8080/test/all.html)
+Open this address: [http://localhost:8080/test/all.html](http://localhost:8080/test/all.html)
 
 
 ### 8 - Other APIs
