@@ -107,7 +107,7 @@ The the javascript client covers all features of the YAWP! http API.
 
 ### 4 - Adding Custom Actions
 
-Inside your editor go to the package yawptut and create a package called **actions**. Than add a class called PersonAction, like this:
+Inside your editor go to the package yawptut and create a package called **actions**. Then add a class called PersonAction, like this:
 
 ```java
 public class PersonAction extends Action<Person> {
