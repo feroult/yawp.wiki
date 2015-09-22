@@ -103,11 +103,9 @@ The output should be:
 person: daniel
 ```
 
-The the javascript client covers all features of the YAWP! http API.
-
 ### 4 - Adding Custom Actions
 
-Inside your editor go to the package yawptut and create a package called **actions**. Then add a class called PersonAction, like this:
+Inside your editor create the package **yawptut.actions**. Then add a class called **PersonAction**:
 
 ```java
 public class PersonAction extends Action<Person> {
@@ -121,7 +119,7 @@ public class PersonAction extends Action<Person> {
 }
 ```
 
-And then call the action:
+Test it from the javascript client:
 
 ```javascript
 yawp('/people/1').put('upper').done(function(response) {
@@ -139,7 +137,7 @@ yawp('/people/1').fetch(function(person) {
 
 ### 5 - Creating Relationships
 
-To create simple relationship, go to your **yawptut.models** package and create a **Job** class:
+To create simple relationship, go to your **yawptut.models** package and add class called **Job**:
 
 ```java
 @Endpoint(path = "/jobs")
@@ -169,7 +167,7 @@ public class Job {
 }
 ```
 
-Go to your **Person** model and add a relationship property:
+Go to your **Person** model again and add a relationship property:
 
 ```java
 (...)
@@ -198,7 +196,7 @@ yawp('/jobs').create({ name: 'programmer' }).done(function(job) {
 
 ### 6 - Protecting you API
 
-To protect your API create a Shield. Go to the yawptut package again and create a subpackage called **shields**. Then add a java class called PersonShield.java:
+To protect your API create a Shield. Go to the **yawptut** package again and create a subpackage called **shields**. Then add a java class called **PersonShield**:
 
 ```java
 public class PersonShield extends Shield<Person> {
@@ -223,7 +221,7 @@ The result should be:
 {"status":"error","message":"The resquest was not allowed by the endpoint shield yawptut.shields.PersonShield"}
 ```
 
-This message won't be visible in the production environment.
+This detailed message won't be visible in the production environment.
 
 ### 7 - Testing
 
@@ -245,4 +243,4 @@ Open this address: [http://localhost:8080/test/all.html](http://localhost:8080/t
 
 ### 8 - Other APIs
 
-Yawp also come with another 2 APIs, that you should be using further as your API grows, they are: Query, Hooks and Transformer APIs. At the [project home](http://yawp.io) you can get more information on how to use them.
+Yawp also come with another APIs, that you should be using further as your API grows, they are: Query, Hooks and Transformer APIs. At the [project home](http://yawp.io) you can get more information on how to use them.
