@@ -1,5 +1,3 @@
-This is the shortest YAWP! Tutorial ever made :+1: 
-
 **All the code (and tags for each step) of this tutorial can be found in [this project](http://github.com/feroult/yawptut).**
 
 ### 1 - Basic Setup
