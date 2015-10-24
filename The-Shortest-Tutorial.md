@@ -8,7 +8,7 @@ The easiest way to bootstrap an YAWP! API is to create a project from it's maven
 mvn archetype:generate \
   -DarchetypeGroupId=io.yawp \
   -DarchetypeArtifactId=yawp \
-  -DarchetypeVersion=1.3 \
+  -DarchetypeVersion=LATEST \
   -DgroupId=yawptut \
   -DartifactId=yawptut \
   -Dversion=1.0-SNAPSHOT
