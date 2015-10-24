@@ -68,6 +68,7 @@ curl -H "Content-type: application/json" -X POST -d "{ id: '/people/1', name: 'd
 curl -H "Content-type: application/json" -X GET http://localhost:8080/api/people ; echo
 curl -H "Content-type: application/json" -X GET http://localhost:8080/api/people/1 ; echo
 curl -H "Content-type: application/json" -X PUT -d "{ id: '/people/1', name: 'chnaged daniel' }"  http://localhost:8080/api/people/1 ; echo
+curl -H "Content-type: application/json" -X PATCH -d "{ name: 'chnaged daniel' }"  http://localhost:8080/api/people/1 ; echo
 curl -H "Content-type: application/json" -X DELETE http://localhost:8080/api/people/1 ; echo
 ```
 
@@ -243,4 +244,4 @@ Open this address: [http://localhost:8080/test/all.html](http://localhost:8080/t
 
 ### 8 - Other APIs
 
-Yawp also come with another APIs, that you should be using further as your API grows, they are: Query, Hooks and Transformer APIs. At the [project home](http://yawp.io) you can get more information on how to use them.
+Yawp also come with other APIs, that you should be using further as your API grows, they are: Query, Hooks and Transformer APIs. At the [project home](http://yawp.io) you can get more information on how to use them.
